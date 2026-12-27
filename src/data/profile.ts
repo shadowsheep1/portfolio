@@ -81,7 +81,7 @@ export const experience = [
   {
     company: 'MMB Software',
     roles: [{ title: 'Senior App Developer, YAP Division', period: 'Mar 2017 – Oct 2022' }],
-    text: 'Took over two outsourced apps in Java and Objective-C, then built a new one from scratch in Kotlin and Swift, with shared business logic in Kotlin Multiplatform. Projects include MyYAP and App&Drive.',
+    text: 'Maintained existing apps in Java and Objective-C, then built a new one from scratch in Kotlin and Swift, with shared business logic in Kotlin Multiplatform. Projects include MyYAP and App&Drive.',
   },
   {
     company: 'Specialvideo',
@@ -91,7 +91,7 @@ export const experience = [
   {
     company: 'Poltronesofà',
     roles: [{ title: 'Senior Software Analyst and Developer', period: 'Feb 2011 – Mar 2017' }],
-    text: 'In a four-person IT team I covered the whole stack: I started the Android app stores use to configure and order sofas, and built its .NET web services and Oracle PL/SQL backend, alongside Exchange and Active Directory.',
+    text: 'Worked across the whole stack: I started the Android app stores use to configure and order sofas, and built its .NET web services and Oracle PL/SQL backend.',
   },
   {
     company: 'SID Romagna',
@@ -138,7 +138,7 @@ export const sideProjects = [
     href: 'https://github.com/shadowsheep1/RecyclerViewSwipeHelper',
   },
   {
-    name: 'Camera2 face recognition',
+    name: 'Camera2 face detection',
     text: 'Camera2 API sample extended with face detection on the live preview.',
     tags: ['Java', 'Android'],
     href: 'https://github.com/shadowsheep1/android-camera2-api-face-recon',
