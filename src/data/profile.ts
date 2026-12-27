@@ -17,7 +17,7 @@ export const profile = {
 };
 
 export const about = [
-  'My path to management comes from years of writing code. Before leading teams I worked as a Senior Mobile Engineer and Application Developer, moving from enterprise backend systems (C#, C++, Oracle PL/SQL) to modern mobile ecosystems, including React Native and Kotlin Multiplatform.',
+  'My path to management comes from twenty years of writing code. I started in computer vision, writing C/C++ firmware for smart vision sensors, then moved through enterprise systems (.NET, Oracle PL/SQL) to modern mobile ecosystems, including native iOS and Android, React Native and Kotlin Multiplatform.',
   'Having been on the development side helps me remove blockers, keep architectures maintainable and turn product requirements into clear technical plans without unnecessary overhead.',
 ];
 
@@ -81,18 +81,35 @@ export const experience = [
   {
     company: 'MMB Software',
     roles: [{ title: 'Senior App Developer, YAP Division', period: 'Mar 2017 – Oct 2022' }],
-    text: 'Mobile apps including MyYAP and App&Drive.',
+    text: 'Took over two outsourced apps in Java and Objective-C, then built a new one from scratch in Kotlin and Swift, with shared business logic in Kotlin Multiplatform. Projects include MyYAP and App&Drive.',
+  },
+  {
+    company: 'Specialvideo',
+    roles: [{ title: 'Senior Software Engineer and Consultant, contract', period: 'Aug 2014 – Dec 2015' }],
+    text: 'Back to image processing: industrial vision software for picking and quality control, with OpenCV.',
   },
   {
     company: 'Poltronesofà',
     roles: [{ title: 'Senior Software Analyst and Developer', period: 'Feb 2011 – Mar 2017' }],
-    text: 'Enterprise systems with C#, C++ and Oracle PL/SQL.',
+    text: 'In a four-person IT team I covered the whole stack: I started the Android app stores use to configure and order sofas, and built its .NET web services and Oracle PL/SQL backend, alongside Exchange and Active Directory.',
   },
   {
-    company: 'Freelance',
-    roles: [{ title: 'Senior Software Engineer and Consultant', period: 'Aug 2014 – Dec 2015' }],
-    text: 'Consulting and app development.',
+    company: 'SID Romagna',
+    roles: [{ title: 'Post-Sale Technical Support', period: 'Nov 2007 – Feb 2011' }],
+    text: 'Point-of-sale software integration for large retail chains, as a Wincor Nixdorf qualified partner, in .NET.',
   },
+  {
+    company: 'Datasensor',
+    roles: [{ title: 'R&D Engineer', period: 'Nov 2005 – Nov 2007' }],
+    text: 'Firmware for smart vision sensors: C/C++ image processing on Blackfin DSPs, with proprietary algorithms and OpenCV.',
+  },
+];
+
+export const kotlinIssues = [
+  { id: 'KT-43512', title: 'CocoaPods integration with GoogleWebRTC', year: 2020 },
+  { id: 'KT-44132', title: 'Memory leaks in Kotlin/Native callbacks on iOS', year: 2020 },
+  { id: 'KT-43980', title: 'KMM plugin failing on macOS Big Sur', year: 2020 },
+  { id: 'KT-48932', title: 'Multiplatform Gradle plugin version resolution', year: 2021 },
 ];
 
 export const education = {
