@@ -1,5 +1,5 @@
 ---
-import { profile } from '../data/profile';
+import { profile, kotlinIssues } from '../data/profile';
 import live from '../data/live.json';
 
 const numberFormat = new Intl.NumberFormat('en-US');
@@ -16,7 +16,7 @@ const stackOverflowUrl = profile.links.find((link) => link.label === 'Stack Over
     <article class="card so">
       <div class="so-summary">
         <h3>Stack Overflow</h3>
-        <p>Answers on Flutter, Android and Kotlin Multiplatform.</p>
+        <p>I started in 2017 by answering Flutter questions while it was still in beta, as a way to learn it. Today the answers cover Flutter, Android and Kotlin Multiplatform.</p>
         <dl class="so-stats">
           <div><dt>Reputation</dt><dd>{numberFormat.format(reputation)}</dd></div>
           <div>
@@ -53,6 +53,22 @@ const stackOverflowUrl = profile.links.find((link) => link.label === 'Stack Over
       <p>Six years as Android Team Technical Editor, reviewing tutorials and books read by developers worldwide.</p>
     </article>
 
+    <article class="card kotlin">
+      <h3>Kotlin Multiplatform, early days</h3>
+      <p>Issues I reported or helped diagnose on JetBrains YouTrack while shipping KMP in production.</p>
+      <ul class="issues">
+        {
+          kotlinIssues.map((issue) => (
+            <li>
+              <a href={`https://youtrack.jetbrains.com/issue/${issue.id}`} target="_blank" rel="noopener">
+                <code>{issue.id}</code> {issue.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </article>
+
     <article class="card github">
       <h3>GitHub, last 12 months</h3>
       <p>Most of my time on GitHub now goes into reviewing the team's work.</p>
@@ -77,6 +93,7 @@ const stackOverflowUrl = profile.links.find((link) => link.label === 'Stack Over
   }
 
   @media (min-width: 900px) {
+    .bento { grid-template-columns: repeat(3, 1fr); }
     .so { grid-template-columns: 1fr 1.3fr; gap: 3rem; }
   }
 
@@ -99,6 +116,10 @@ const stackOverflowUrl = profile.links.find((link) => link.label === 'Stack Over
   .answer-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
 
   .kodeco { background: var(--accent-soft); border-color: transparent; }
+
+  .issues { list-style: none; padding: 0; margin-top: 1rem; display: grid; gap: 0.5rem; font-size: 0.92rem; }
+  .issues a { text-decoration: none; }
+  .issues code { font-family: var(--font-mono); font-size: 0.78rem; color: var(--accent); margin-right: 0.25rem; }
 
   .gh-stats { margin-bottom: 0; gap: 1.5rem; }
   .gh-stats dd { font-size: 1.5rem; }
