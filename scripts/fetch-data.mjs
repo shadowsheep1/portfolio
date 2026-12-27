@@ -10,7 +10,6 @@ const TRACKED_REPOS = [
   'pagopa/io-app',
   'pagopa/io-cgn',
   'pagopa/io-cdc',
-  'pagopa/io-ipatente',
   'shadowsheep1/IRunOn16KPageSizeOS',
   'shadowsheep1/animal-sounds',
   'shadowsheep1/RecyclerViewSwipeHelper',

@@ -39,27 +39,27 @@ export const focusAreas = [
 export const work = [
   {
     name: 'IO, the public services app',
-    text: "Italy's app for public services: messages, payments, documents and digital cards for citizens.",
+    text: "Italy's official app for public services: messages, payments and documents in one place. 180+ merged pull requests, mostly on login and digital identity.",
     repo: 'pagopa/io-app',
     tags: ['React Native', 'TypeScript'],
   },
   {
     name: 'Carta Giovani Nazionale',
-    text: 'Discounts and opportunities for young people, with an onboarding portal for partner merchants.',
+    text: "Backend services for Italy's national youth card: card activation, merchant and discount search, and the link with the European Youth Card (EYCA).",
     repo: 'pagopa/io-cgn',
-    tags: ['Backend', 'Portal'],
+    tags: ['TypeScript', 'Azure Functions'],
+  },
+  {
+    name: 'European Disability Card',
+    text: 'Web apps and backend services for the Italian card (Carta Europea della Disabilità), including the card request flow, integrated with INPS.',
+    repo: 'pagopa/io-growth',
+    tags: ['TypeScript', 'Web', 'Backend'],
   },
   {
     name: 'Carta della Cultura',
-    text: 'Culture card services delivered through IO.',
+    text: "Web app and backend for Italy's culture card on IO: citizens request the card and create vouchers to use with merchants.",
     repo: 'pagopa/io-cdc',
-    tags: ['Services'],
-  },
-  {
-    name: 'iPatente',
-    text: 'Driving licence services for citizens, integrated with IO.',
-    repo: 'pagopa/io-ipatente',
-    tags: ['Web', 'Services'],
+    tags: ['TypeScript', 'React', 'Azure Functions'],
   },
 ];
 
