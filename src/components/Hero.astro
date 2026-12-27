@@ -1,0 +1,108 @@
+---
+import { profile } from '../data/profile';
+import live from '../data/live.json';
+
+const numberFormat = new Intl.NumberFormat('en-US');
+const compactFormat = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
+const avatarUrl = `https://github.com/${profile.githubUser}.png?size=240`;
+
+const highlights = [
+  { value: '15+', label: 'years shipping software' },
+  { value: compactFormat.format(live.stackOverflow.reputation), label: 'Stack Overflow reputation' },
+  { value: numberFormat.format(live.github.activity.reviews), label: 'code reviews in the last year' },
+  { value: '6', label: 'years as Kodeco Android tech editor' },
+];
+---
+
+<section class="hero container" id="top">
+  <div class="hero-main">
+    <img class="avatar" src={avatarUrl} alt="" width="120" height="120" />
+    <p class="eyebrow">{profile.location}</p>
+    <h1>{profile.name}</h1>
+    <p class="role">{profile.role}</p>
+    <p class="lede">{profile.lede}</p>
+    <div class="actions">
+      {
+        profile.links.map((link, index) => (
+          <a class:list={['button', { 'button-primary': index === 0 }]} href={link.href} rel="me noopener" target="_blank">
+            {link.label}
+            <span aria-hidden="true">↗</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <ul class="highlights" aria-label="Highlights">
+    {
+      highlights.map((item) => (
+        <li class="card highlight">
+          <span class="highlight-value">{item.value}</span>
+          <span class="highlight-label">{item.label}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 4rem 1rem;
+    align-items: end;
+  }
+
+  @media (min-width: 900px) {
+    .hero { grid-template-columns: 1.4fr 1fr; padding-block-start: 6rem; }
+  }
+
+  .avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 24px;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+    background: var(--surface-muted);
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.2rem);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+  }
+
+  .role {
+    font-size: clamp(1.15rem, 2.4vw, 1.45rem);
+    font-weight: 500;
+    color: var(--accent);
+    margin-top: 0.5rem;
+  }
+
+  .lede {
+    max-width: 38rem;
+    margin-top: 1.25rem;
+    font-size: 1.08rem;
+    color: var(--text-muted);
+  }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+
+  .highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .highlight { display: flex; flex-direction: column; gap: 0.25rem; padding: 1.25rem; }
+
+  .highlight-value {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .highlight-label { font-size: 0.85rem; color: var(--text-muted); line-height: 1.35; }
+</style>

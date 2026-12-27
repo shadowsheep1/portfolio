@@ -1,0 +1,38 @@
+---
+import { sideProjects } from '../data/profile';
+import live from '../data/live.json';
+
+const stars: Record<string, number> = live.github.stars;
+const repoFromUrl = (href: string) => new URL(href).pathname.slice(1);
+---
+
+<section class="section container" id="projects">
+  <p class="eyebrow">Side projects</p>
+  <h2 class="section-title">Small experiments, mostly mobile.</h2>
+  <div class="grid grid-2">
+    {
+      sideProjects.map((project) => {
+        const starCount = stars[repoFromUrl(project.href)] ?? 0;
+        return (
+          <a class="card project" href={project.href} target="_blank" rel="noopener">
+            <div class="project-header">
+              <h3>{project.name}</h3>
+              {starCount > 0 && <span class="stars" aria-label={`${starCount} GitHub stars`}>★ {starCount}</span>}
+            </div>
+            <p>{project.text}</p>
+            <ul class="tags">
+              {project.tags.map((tag) => <li class="tag">{tag}</li>)}
+            </ul>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .project { text-decoration: none; transition: border-color 0.2s; }
+  .project:hover { border-color: var(--accent); color: inherit; }
+  .project-header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .stars { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); }
+</style>

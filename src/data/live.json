@@ -1,0 +1,89 @@
+{
+  "github": {
+    "activity": {
+      "contributions": 612,
+      "commits": 71,
+      "pullRequests": 52,
+      "reviews": 192
+    },
+    "stars": {
+      "pagopa/io-app": 715,
+      "pagopa/io-cgn": 0,
+      "pagopa/io-cdc": 0,
+      "pagopa/io-ipatente": 2,
+      "shadowsheep1/IRunOn16KPageSizeOS": 0,
+      "shadowsheep1/animal-sounds": 0,
+      "shadowsheep1/RecyclerViewSwipeHelper": 0,
+      "shadowsheep1/android-camera2-api-face-recon": 17
+    }
+  },
+  "stackOverflow": {
+    "reputation": 15162,
+    "badges": {
+      "bronze": 83,
+      "silver": 74,
+      "gold": 3
+    },
+    "topTags": [
+      {
+        "name": "flutter",
+        "score": 767
+      },
+      {
+        "name": "android",
+        "score": 480
+      },
+      {
+        "name": "dart",
+        "score": 444
+      },
+      {
+        "name": "kotlin-multiplatform",
+        "score": 140
+      },
+      {
+        "name": "kotlin",
+        "score": 96
+      },
+      {
+        "name": "firebase",
+        "score": 101
+      },
+      {
+        "name": "http",
+        "score": 99
+      },
+      {
+        "name": "json",
+        "score": 93
+      }
+    ],
+    "topAnswers": [
+      {
+        "title": "How to open an application from a Flutter app?",
+        "score": 78,
+        "views": 56404,
+        "link": "https://stackoverflow.com/a/49346421"
+      },
+      {
+        "title": "Show fullscreen image onTap in Flutter",
+        "score": 66,
+        "views": 50740,
+        "link": "https://stackoverflow.com/a/54056931"
+      },
+      {
+        "title": "DIO response decode issue",
+        "score": 54,
+        "views": 40397,
+        "link": "https://stackoverflow.com/a/54367039"
+      },
+      {
+        "title": "GC overhead limit exceeded when enable R8 Shrinker in Android Studio",
+        "score": 52,
+        "views": 19300,
+        "link": "https://stackoverflow.com/a/54240710"
+      }
+    ]
+  },
+  "generatedAt": "2026-12-27T15:26:17.146Z"
+}

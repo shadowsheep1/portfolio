@@ -1,0 +1,105 @@
+---
+import { profile } from '../data/profile';
+import live from '../data/live.json';
+
+const numberFormat = new Intl.NumberFormat('en-US');
+const compactFormat = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 0 });
+const { reputation, badges, topTags, topAnswers } = live.stackOverflow;
+const { contributions, pullRequests, reviews } = live.github.activity;
+const stackOverflowUrl = profile.links.find((link) => link.label === 'Stack Overflow')?.href;
+---
+
+<section class="section container" id="community">
+  <p class="eyebrow">Community</p>
+  <h2 class="section-title">Sharing what I learn.</h2>
+  <div class="bento">
+    <article class="card so">
+      <div class="so-summary">
+        <h3>Stack Overflow</h3>
+        <p>Answers on Flutter, Android and Kotlin Multiplatform.</p>
+        <dl class="so-stats">
+          <div><dt>Reputation</dt><dd>{numberFormat.format(reputation)}</dd></div>
+          <div>
+            <dt>Badges</dt>
+            <dd class="badges">
+              <span class="badge gold" title="Gold">{badges.gold}</span>
+              <span class="badge silver" title="Silver">{badges.silver}</span>
+              <span class="badge bronze" title="Bronze">{badges.bronze}</span>
+            </dd>
+          </div>
+        </dl>
+        <ul class="tags" aria-label="Top tags">
+          {topTags.map((tag) => <li class="tag">{tag.name}</li>)}
+        </ul>
+        <a class="button profile-link" href={stackOverflowUrl} target="_blank" rel="noopener">Full profile <span aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <h4>Top answers</h4>
+        <ol class="answers">
+          {
+            topAnswers.map((answer) => (
+              <li>
+                <a href={answer.link} target="_blank" rel="noopener">{answer.title}</a>
+                <span class="answer-meta">▲ {answer.score} · {compactFormat.format(answer.views)} views</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </article>
+
+    <article class="card kodeco">
+      <h3>Kodeco</h3>
+      <p>Six years as Android Team Technical Editor, reviewing tutorials and books read by developers worldwide.</p>
+    </article>
+
+    <article class="card github">
+      <h3>GitHub, last 12 months</h3>
+      <p>Most of my time on GitHub now goes into reviewing the team's work.</p>
+      <dl class="gh-stats">
+        <div><dt>Contributions</dt><dd>{numberFormat.format(contributions)}</dd></div>
+        <div><dt>Pull requests</dt><dd>{numberFormat.format(pullRequests)}</dd></div>
+        <div><dt>Code reviews</dt><dd>{numberFormat.format(reviews)}</dd></div>
+      </dl>
+    </article>
+  </div>
+</section>
+
+<style>
+  .bento { display: grid; gap: 1rem; }
+
+  .so { display: grid; gap: 2rem; }
+  .profile-link { margin-top: 1.5rem; }
+
+  @media (min-width: 720px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .so { grid-column: 1 / -1; }
+  }
+
+  @media (min-width: 900px) {
+    .so { grid-template-columns: 1fr 1.3fr; gap: 3rem; }
+  }
+
+  dl { display: flex; flex-wrap: wrap; gap: 2rem; margin-block: 1.5rem; }
+  dt { font-size: 0.8rem; color: var(--text-muted); }
+  dd { font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+
+  .badges { display: flex; gap: 0.9rem; }
+  .badge { display: inline-flex; align-items: center; gap: 0.35rem; }
+  .badge::before { content: ''; width: 0.6rem; height: 0.6rem; border-radius: 50%; }
+  .gold::before { background: #f1b600; }
+  .silver::before { background: #9a9fae; }
+  .bronze::before { background: #c38b5f; }
+
+  h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 0.5rem; }
+
+  .answers { list-style: none; padding: 0; display: grid; }
+  .answers li { display: grid; gap: 0.1rem; padding-block: 0.65rem; border-top: 1px solid var(--border); }
+  .answers a { font-weight: 500; text-decoration: none; }
+  .answer-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--text-muted); }
+
+  .kodeco { background: var(--accent-soft); border-color: transparent; }
+
+  .gh-stats { margin-bottom: 0; gap: 1.5rem; }
+  .gh-stats dd { font-size: 1.5rem; }
+</style>

@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Work from '../components/Work.astro';
+import Experience from '../components/Experience.astro';
+import Community from '../components/Community.astro';
+import Projects from '../components/Projects.astro';
+import { profile } from '../data/profile';
+import live from '../data/live.json';
+
+const updatedOn = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(new Date(live.generatedAt));
+---
+
+<Base
+  title={`${profile.name} · ${profile.role}`}
+  description="Engineering Manager at PagoPA with a mobile and cross-platform background. Digital public services, React Native, Kotlin Multiplatform."
+>
+  <Hero />
+  <About />
+  <Work />
+  <Experience />
+  <Community />
+  <Projects />
+  <footer class="container footer">
+    <p>© {new Date().getFullYear()} {profile.name}</p>
+    <ul>
+      {profile.links.map((link) => <li><a href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
+    </ul>
+    <p class="updated">Stats updated {updatedOn}</p>
+  </footer>
+</Base>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 5rem;
+    padding-block: 2rem 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text-muted);
+  }
+  .footer ul { display: flex; gap: 1.25rem; padding: 0; list-style: none; }
+  .updated { font-family: var(--font-mono); font-size: 0.78rem; }
+</style>

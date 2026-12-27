@@ -1,0 +1,64 @@
+---
+import { work } from '../data/profile';
+import live from '../data/live.json';
+
+const stars: Record<string, number> = live.github.stars;
+---
+
+<section class="section container" id="work">
+  <p class="eyebrow">Work</p>
+  <h2 class="section-title">Public services I work on at PagoPA.</h2>
+  <div class="grid grid-2">
+    {
+      work.map((item) => {
+        const starCount = stars[item.repo] ?? 0;
+        return (
+          <a class="card work-card" href={`https://github.com/${item.repo}`} target="_blank" rel="noopener">
+            <div class="work-header">
+              <h3>{item.name}</h3>
+              {starCount > 0 && <span class="stars" aria-label={`${starCount} GitHub stars`}>★ {starCount}</span>}
+            </div>
+            <p>{item.text}</p>
+            <div class="work-footer">
+              <code>{item.repo}</code>
+              <ul class="tags">
+                {item.tags.map((tag) => <li class="tag">{tag}</li>)}
+              </ul>
+            </div>
+          </a>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .work-card {
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .work-card:hover { border-color: var(--accent); color: inherit; transform: translateY(-2px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .work-card:hover { transform: none; }
+  }
+
+  .work-header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+
+  .stars { font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+
+  .work-footer {
+    margin-top: auto;
+    padding-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .work-footer .tags { margin-top: 0; }
+
+  code { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); }
+</style>
