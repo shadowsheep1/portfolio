@@ -1,4 +1,4 @@
-// Refreshes src/data/live.json with public GitHub and Stack Overflow data.
+// Refreshes src/data/live.json with public GitHub, Stack Overflow and IO data.
 // Each source is merged independently: on failure the previous snapshot is kept,
 // so a flaky API never breaks the build.
 import { readFile, writeFile } from 'node:fs/promises';
@@ -109,13 +109,42 @@ async function fetchStackOverflow() {
   };
 }
 
+function ioSnapshot(users, date) {
+  if (!Number.isSafeInteger(users) || users <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(date)
+    || new Date(date).toISOString().slice(0, 10) !== date || Date.parse(date) > Date.now()) {
+    throw new Error('Invalid IO statistics');
+  }
+  return { users, date };
+}
+
+async function fetchIo() {
+  const data = await getJson('https://d2ekco8qmvzmh1.cloudfront.net/dashboard-io/data/dashboard-io.json', {
+    signal: AbortSignal.timeout(10000),
+  });
+  return ioSnapshot(data.users_total, data.last_run.slice(0, 10));
+}
+
 async function main() {
   const previous = JSON.parse(await readFile(OUTPUT_FILE, 'utf8').catch(() => '{}'));
   const next = { ...previous, github: { ...previous.github } };
+  // A clean Pages runner only has the committed snapshot, not last week's refresh.
+  if (process.env.GITHUB_ACTIONS) {
+    try {
+      const data = await getJson('https://shadowsheep1.github.io/portfolio/io.json', { signal: AbortSignal.timeout(5000) });
+      const published = ioSnapshot(data.users, data.date);
+      if (!next.io || published.date > next.io.date) next.io = published;
+    } catch (error) {
+      console.warn(`IO published snapshot unavailable: ${error.message}`);
+    }
+  }
   const sources = [
     ['GitHub activity', fetchGithubActivity, (data) => (next.github.activity = data)],
     ['GitHub stars', fetchRepoStars, (data) => (next.github.stars = data)],
     ['Stack Overflow', fetchStackOverflow, (data) => (next.stackOverflow = data)],
+    ['IO', fetchIo, (data) => {
+      if (next.io && data.date < next.io.date) throw new Error('Stale IO statistics');
+      next.io = data;
+    }],
   ];
 
   let updatedSources = 0;

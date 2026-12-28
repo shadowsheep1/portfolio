@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f5eff"/><text x="32" y="42" text-anchor="middle" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="700" fill="#fff">FB</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+  <rect width="16" height="16" rx="3" fill="#e8eeff"/>
+  <path fill="#17181c" d="M3 1h8v1h2v2h1v5h-3V4H2V3h1z"/>
+  <path fill="#ffd2a9" d="M3 4h8v1h1v2h2v2h-2v2h-2v2H5v-1H4v-2H3z"/>
+  <path fill="#17181c" d="M3 6h3v3H4V7H3zm5 0h3v1h-1v2H8z"/>
+  <path fill="#c63864" d="M6 10h3v1H6z"/>
+  <path fill="#148445" d="M5 13h6v1h2v2H3v-2h2z"/>
+</svg>

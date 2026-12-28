@@ -1,27 +1,37 @@
 ---
 import { experience, education } from '../data/profile';
+
+const periods = [
+  { Container: 'div', entries: experience.slice(0, 3) },
+  { Container: 'details', entries: experience.slice(3) },
+] as const;
 ---
 
 <section class="section container" id="experience">
   <p class="eyebrow">Experience</p>
   <h2 class="section-title">20 years across computer vision, enterprise, mobile and public services.</h2>
+  {periods.map(({ Container, entries }) => (
+    <Container>
+      {Container === 'details' && <summary>Earlier career</summary>}
+      <ol class="timeline">
+        {entries.map((entry) => (
+          <li class="entry">
+            <h3>{entry.company}</h3>
+            <ul class="roles">
+              {entry.roles.map((role) => (
+                <li>
+                  <span class="role-title">{role.title}</span>
+                  <span class="period">{role.period}</span>
+                </li>
+              ))}
+            </ul>
+            <p>{entry.text}</p>
+          </li>
+        ))}
+      </ol>
+    </Container>
+  ))}
   <ol class="timeline">
-    {
-      experience.map((entry) => (
-        <li class="entry">
-          <h3>{entry.company}</h3>
-          <ul class="roles">
-            {entry.roles.map((role) => (
-              <li>
-                <span class="role-title">{role.title}</span>
-                <span class="period">{role.period}</span>
-              </li>
-            ))}
-          </ul>
-          <p>{entry.text}</p>
-        </li>
-      ))
-    }
     <li class="entry">
       <h3>{education.school}</h3>
       <ul class="roles">
@@ -50,7 +60,10 @@ import { experience, education } from '../data/profile';
     background: var(--bg);
     border: 2px solid var(--accent);
   }
-  .entry:first-child::before { background: var(--accent); }
+  div > .timeline > .entry:first-child::before { background: var(--accent); }
+  details { margin-block: 1.25rem; }
+  summary { cursor: pointer; color: var(--accent); font-weight: 600; padding-block: 0.65rem; }
+  details[open] summary { margin-bottom: 1rem; }
 
   h3 { font-size: 1.1rem; }
 

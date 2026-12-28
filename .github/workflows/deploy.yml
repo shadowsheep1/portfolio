@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main]
   schedule:
-    # Weekly refresh of GitHub and Stack Overflow stats (Monday 06:00 UTC)
+    # Weekly refresh of GitHub, Stack Overflow and IO stats (Monday 06:00 UTC)
     - cron: '0 6 * * 1'
   workflow_dispatch:
 
