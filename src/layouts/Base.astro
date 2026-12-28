@@ -14,6 +14,7 @@ const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Learning', href: '#learning' },
   { label: 'Community', href: '#community' },
   { label: 'Projects', href: '#projects' },
 ];
@@ -146,7 +147,7 @@ const navItems = [
   }
   .nav-links {
     display: none;
-    gap: 1.5rem;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
     margin-left: auto;
     padding: 0;
     list-style: none;

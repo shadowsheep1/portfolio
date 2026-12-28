@@ -18,7 +18,8 @@ export const profile = {
 
 export const about = [
   'My path to management comes from twenty years of writing code. I started in computer vision, writing C/C++ firmware for smart vision sensors, then moved through enterprise systems (.NET, Oracle PL/SQL) to modern mobile ecosystems, including native iOS and Android, React Native and Kotlin Multiplatform.',
-  'That experience shapes how I lead. I want to understand the trade-offs behind a technical decision without making every decision myself. Before a release, I ask what could go wrong, how we would notice and who can help us respond.',
+  'In 2024, while still working as a mobile engineer, I started studying engineering management and what motivates people at work. Since becoming an Engineering Manager in 2026, I’ve continued that work with courses on developing talent and influencing people.',
+  'I want to understand the trade-offs behind a technical decision without making every decision myself. Before a release, I ask what could go wrong, how we would notice and who can help us respond.',
 ];
 
 export const focusAreas = [
@@ -117,6 +118,55 @@ export const education = {
   degree: 'M.Sc. in Computer Software Engineering',
   period: '2000 – 2005',
 };
+
+export const learning = [
+  {
+    title: 'Leadership & Management',
+    providers: [
+      {
+        name: 'University of Michigan',
+        credentials: [
+          { title: 'Influencing People', year: 2026, href: 'https://www.coursera.org/account/accomplishments/verify/3AQ4Z2U3W0FW' },
+          { title: 'Managing Talent', year: 2026, href: 'https://www.coursera.org/account/accomplishments/verify/GRRFKK5W75ZY' },
+          { title: 'Inspiring and Motivating Individuals', year: 2024, href: 'https://www.coursera.org/account/accomplishments/verify/9WO0IDYOECIH' },
+        ],
+      },
+      {
+        name: 'Maven',
+        credentials: [
+          { title: 'Senior Engineer to Lead: Grow and thrive in the role', year: 2026, href: 'https://maven.com/wrap-up/fdcdaebc' },
+        ],
+      },
+      {
+        name: 'Advancing Women in Tech',
+        credentials: [
+          { title: 'Real-World Engineering Management Specialization', year: 2024, href: 'https://www.coursera.org/account/accomplishments/specialization/4RBBW2TR6HP7' },
+        ],
+      },
+    ],
+  },
+  {
+    title: 'Technical Certifications',
+    providers: [
+      {
+        name: 'Amazon Web Services',
+        credentials: [
+          { title: 'AWS Certified Cloud Practitioner', year: 2025, href: 'https://www.credly.com/badges/cd85e1fb-fedd-47d2-8768-d95b0146f30c/public_url' },
+        ],
+      },
+      {
+        name: 'GitHub',
+        credentials: [
+          { title: 'GitHub Actions', year: 2024, href: 'https://www.credly.com/badges/d80e8ea7-4ec2-49e8-b728-6e970d39ca7d/public_url' },
+        ],
+      },
+      {
+        name: 'Redis',
+        credentials: [{ title: 'Redis Certified Developer', year: 2023 }],
+      },
+    ],
+  },
+];
 
 export const sideProjects = [
   {
