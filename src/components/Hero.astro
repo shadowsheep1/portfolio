@@ -3,7 +3,6 @@ import { profile } from '../data/profile';
 import live from '../data/live.json';
 
 const compactFormat = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
-const avatarUrl = `https://github.com/${profile.githubUser}.png?size=240`;
 
 const highlights = [
   { value: '20+', label: 'years in software engineering' },
@@ -15,7 +14,7 @@ const highlights = [
 
 <section class="hero container" id="top">
   <div class="hero-main">
-    <img class="avatar" src={avatarUrl} alt="" width="120" height="120" />
+    <img class="avatar" src={profile.portrait} alt="" width="88" height="88" />
     <p class="eyebrow">{profile.location}</p>
     <h1>{profile.name}</h1>
     <p class="role">{profile.role}</p>

@@ -5,7 +5,7 @@ export const profile = {
   name: 'Fabio Bombardi',
   role: 'Engineering Manager at PagoPA',
   location: 'Italy · Remote',
-  githubUser: 'shadowsheep1',
+  portrait: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/fabio-bombardi.jpg`,
   stackOverflowId: '4677951',
   lede:
     'I lead engineering teams building and running public services on IO, Italy’s public services app. We work across mobile, web and backend systems to help people access benefits, from youth discounts to cultural vouchers.',
