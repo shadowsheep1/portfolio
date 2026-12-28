@@ -5,6 +5,8 @@ export const profile = {
   name: 'Fabio Bombardi',
   role: 'Engineering Manager at PagoPA',
   location: 'Italy · Remote',
+  languages: 'Italian, English, French (elementary), Mandarin Chinese (elementary)',
+  technicalSkills: 'TypeScript, React Native, Kotlin Multiplatform, Swift, Java, React, Azure Functions, .NET, Oracle PL/SQL, C/C++',
   portrait: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/fabio-bombardi.jpg`,
   stackOverflowId: '4677951',
   lede:

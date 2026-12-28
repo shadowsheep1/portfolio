@@ -1,0 +1,99 @@
+---
+import { education, experience, focusAreas, learning, profile, work } from '../data/profile';
+import live from '../data/live.json';
+
+interface Props { portfolio: string }
+const { portfolio } = Astro.props;
+const number = new Intl.NumberFormat('en-GB');
+const ioDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(live.io.date));
+const stackOverflow = profile.links.find((link) => link.label === 'Stack Overflow');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{profile.name} | {profile.role} | CV</title>
+    <style is:inline>
+      @page { size: A4; margin: 15mm 17mm; }
+      body { margin: 0; color: #202938; font: 10.5pt/1.36 Arial, sans-serif; }
+      h1, h2, h3, p { margin: 0; }
+      h1 { font-size: 26pt; line-height: 1.1; letter-spacing: -0.6pt; }
+      header p { font-size: 13pt; margin: 3pt 0 6pt; }
+      header a { margin-right: 12pt; }
+      a { color: #184cac; text-underline-offset: 2pt; }
+      h2 { margin: 13pt 0 5pt; border-bottom: 1pt solid #cbd6ed; padding-bottom: 2pt;
+        font-size: 11pt; letter-spacing: 0.7pt; text-transform: uppercase; color: #184cac; }
+      h3 { font-size: 11.5pt; margin: 8pt 0 1pt; }
+      .role { display: flex; justify-content: space-between; font-weight: bold; }
+      .period { font-weight: normal; color: #465467; white-space: nowrap; }
+      p + p, .role + p { margin-top: 3pt; }
+      ul { margin: 5pt 0 0; padding-left: 14pt; }
+      li { margin-bottom: 4pt; }
+      .continued { break-before: page; font-size: 10pt; color: #465467; }
+      article, li { break-inside: avoid; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>{profile.name}</h1>
+      <p>{profile.role} · {profile.location}</p>
+      {profile.links.slice(0, 2).map((link) => <a href={link.href}>{link.href.replace(/^https:\/\/(www\.)?/, '')}</a>)}
+      <a href={portfolio}>Portfolio</a>
+    </header>
+    <h2>Professional summary</h2>
+    <p>{profile.lede}</p>
+    <p>20+ years in software engineering, from embedded computer vision to mobile platforms and engineering management.</p>
+    <h2>Core competencies</h2>
+    <p>{focusAreas.map((area) => area.title).join(' · ')}</p>
+    <h2>Professional experience</h2>
+    {experience.map((entry, index) => (
+      <>
+        {index === 3 && (
+          <>
+            <p class="continued">{profile.name} · {profile.role}</p>
+            <h2>Earlier experience</h2>
+          </>
+        )}
+        <article>
+          <h3>{entry.company}</h3>
+          {entry.roles.map((role) => (
+            <div class="role"><span>{role.title}</span><span class="period">{role.period}</span></div>
+          ))}
+          <p>{entry.text}</p>
+        </article>
+        {entry.company === 'PagoPA S.p.A.' && (
+          <>
+            <p><a href="https://ioapp.it/numeri">IO platform</a>: {number.format(live.io.users)} active users in the 12 months to {ioDate}.</p>
+            <ul>
+              {work.map((item) => (
+                <li><a href={`https://github.com/${item.repo}`}>{item.name}</a>: {item.text}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </>
+    ))}
+    <h2>Education</h2>
+    <p>{education.degree} · {education.school} · {education.period}</p>
+    {learning.map((group) => (
+      <>
+        <h2>{group.title}</h2>
+        {group.providers.map((provider) => (
+          <p>
+            <strong>{provider.name}: </strong>
+            {provider.credentials.map((credential, index) => (
+              <>{index > 0 && '; '}{'href' in credential ? <a href={credential.href}>{credential.title}</a> : credential.title} ({credential.year})</>
+            ))}
+          </p>
+        ))}
+      </>
+    ))}
+    <h2>Community &amp; open source</h2>
+    <p><a href={stackOverflow?.href}>Stack Overflow</a>: {number.format(live.stackOverflow.reputation)} reputation, answering questions on Flutter, Android and Kotlin Multiplatform.</p>
+    <p>Reported and helped diagnose Kotlin/Native and CocoaPods integration issues while shipping Kotlin Multiplatform apps. <a href={`${portfolio}#community`}>Selected contributions</a></p>
+    <h2>Technical skills &amp; languages</h2>
+    <p>{profile.technicalSkills}</p>
+    <p><strong>Languages:</strong> {profile.languages}</p>
+  </body>
+</html>

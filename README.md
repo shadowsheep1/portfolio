@@ -15,8 +15,11 @@ Requires the Node version in `.node-version`.
 
 ```sh
 npm install
+npx playwright install --only-shell chromium
 npm run dev
 ```
+
+`npm run build` generates `dist/Fabio-Bombardi-CV.pdf` from the same profile and stats as the site. The static PDF endpoint prints `src/components/Cv.astro` with Chromium and fails the build if the result exceeds two A4 pages. Run the browser install command again after upgrading Playwright.
 
 Refresh the stats snapshot (GitHub activity needs a token):
 

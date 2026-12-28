@@ -32,6 +32,7 @@ jobs:
       - run: npm ci
         env:
           ASTRO_TELEMETRY_DISABLED: 1
+      - run: npx playwright install --with-deps --only-shell chromium
       # PRs build from the committed snapshot: deterministic and no API calls
       - name: Refresh live data
         if: github.event_name != 'pull_request'
