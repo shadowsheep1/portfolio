@@ -2,15 +2,14 @@
 import { profile } from '../data/profile';
 import live from '../data/live.json';
 
-const numberFormat = new Intl.NumberFormat('en-US');
 const compactFormat = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const avatarUrl = `https://github.com/${profile.githubUser}.png?size=240`;
 
 const highlights = [
-  { value: '20+', label: 'years shipping software' },
+  { value: '20+', label: 'years in software engineering' },
+  { value: '16M+', label: 'active users on IO in the 12 months to Dec 2026', href: 'https://ioapp.it/numeri' },
+  { value: '3', label: 'national programmes I work on through IO', href: '#work' },
   { value: compactFormat.format(live.stackOverflow.reputation), label: 'Stack Overflow reputation' },
-  { value: numberFormat.format(live.github.activity.reviews), label: 'code reviews in the last year' },
-  { value: '6', label: 'years as Kodeco Android tech editor' },
 ];
 ---
 
@@ -37,7 +36,7 @@ const highlights = [
       highlights.map((item) => (
         <li class="card highlight">
           <span class="highlight-value">{item.value}</span>
-          <span class="highlight-label">{item.label}</span>
+          <span class="highlight-label">{item.href ? <a href={item.href}>{item.label}</a> : item.label}</span>
         </li>
       ))
     }

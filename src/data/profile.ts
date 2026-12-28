@@ -8,7 +8,7 @@ export const profile = {
   githubUser: 'shadowsheep1',
   stackOverflowId: '4677951',
   lede:
-    'I lead mobile and cross-platform teams building digital public services used at national scale. Years of writing code keep me practical: clear technical plans, lightweight process, reliable releases.',
+    'I lead engineering teams building and running public services on IO, Italy’s public services app. We work across mobile, web and backend systems to help people access benefits, from youth discounts to cultural vouchers.',
   links: [
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/fbombardi/' },
     { label: 'GitHub', href: 'https://github.com/shadowsheep1' },
@@ -18,46 +18,46 @@ export const profile = {
 
 export const about = [
   'My path to management comes from twenty years of writing code. I started in computer vision, writing C/C++ firmware for smart vision sensors, then moved through enterprise systems (.NET, Oracle PL/SQL) to modern mobile ecosystems, including native iOS and Android, React Native and Kotlin Multiplatform.',
-  'Having been on the development side helps me remove blockers, keep architectures maintainable and turn product requirements into clear technical plans without unnecessary overhead.',
+  'That experience shapes how I lead. I want to understand the trade-offs behind a technical decision without making every decision myself. Before a release, I ask what could go wrong, how we would notice and who can help us respond.',
 ];
 
 export const focusAreas = [
   {
-    title: 'Team & Delivery',
-    text: 'Supporting engineers in their growth, keeping processes lightweight and releases reliable.',
+    title: 'Engineering Leadership',
+    text: 'I help engineers grow by giving them room to make decisions and take responsibility for the services they build.',
   },
   {
-    title: 'Mobile & Cross-Platform',
-    text: 'Guiding architectural choices across React Native, Kotlin Multiplatform and native iOS and Android.',
+    title: 'Architecture & Reliability',
+    text: 'I work with engineers to review designs, decide what to monitor and prepare for traffic spikes across our services.',
   },
   {
-    title: 'Product Alignment',
-    text: 'Working with Product Managers to balance technical debt, quality and delivery speed.',
+    title: 'Product & Delivery',
+    text: 'I turn product goals and regulatory requirements into release plans with other teams and external partners.',
   },
 ];
 
 export const work = [
   {
     name: 'IO, the public services app',
-    text: "Italy's official app for public services: messages, payments and documents in one place. 180+ merged pull requests, mostly on login and digital identity.",
+    text: 'I contributed 180+ merged pull requests to IO, mostly on login and digital identity. Today I lead engineering work on three national programmes delivered through the app.',
     repo: 'pagopa/io-app',
     tags: ['React Native', 'TypeScript'],
   },
   {
     name: 'Carta Giovani Nazionale',
-    text: "Backend services for Italy's national youth card: card activation, merchant and discount search, and the link with the European Youth Card (EYCA).",
+    text: 'Italy’s national youth card connects young people with offers from over 170 partners. I lead engineering delivery across the app and backend, including planning changes to how people activate their card.',
     repo: 'pagopa/io-cgn',
     tags: ['TypeScript', 'Azure Functions'],
   },
   {
     name: 'European Disability Card',
-    text: 'Web apps and backend services for the Italian card (Carta Europea della Disabilità), including the card request flow, integrated with INPS.',
+    text: 'I coordinate work on the Italian card application process, from the web form to the integration with INPS. I bring Design, Engineering and QA together to agree on what applicants should see and what to test before release.',
     repo: 'pagopa/io-growth',
     tags: ['TypeScript', 'Web', 'Backend'],
   },
   {
     name: 'Carta della Cultura',
-    text: "Web app and backend for Italy's culture card on IO: citizens request the card and create vouchers to use with merchants.",
+    text: 'People use Italy’s culture card to create vouchers on IO. I work with engineers and external partners to anticipate traffic peaks and plan how to keep the service available when demand surges.',
     repo: 'pagopa/io-cdc',
     tags: ['TypeScript', 'React', 'Azure Functions'],
   },
@@ -71,7 +71,7 @@ export const experience = [
       { title: 'Senior Mobile Software Engineer II', period: 'Sep 2024 – Sep 2026' },
       { title: 'Senior Mobile Engineer', period: 'Oct 2022 – Sep 2024' },
     ],
-    text: 'Digital public services for Italian citizens, starting from the IO app.',
+    text: 'I joined as a mobile engineer working on authentication and digital identity. I now coordinate releases across mobile, web and backend teams and work with Product to balance new features with reliability improvements.',
   },
   {
     company: 'Kodeco',
