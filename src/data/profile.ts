@@ -42,24 +42,28 @@ export const focusAreas = [
 export const work = [
   {
     name: 'IO, the public services app',
+    cvText: 'Contributed 180+ merged pull requests to the React Native app, primarily for authentication and digital identity.',
     text: 'I contributed 180+ merged pull requests to IO, mostly on login and digital identity. Today I lead engineering work on three national programmes delivered through the app.',
     repo: 'pagopa/io-app',
     tags: ['React Native', 'TypeScript'],
   },
   {
     name: 'Carta Giovani Nazionale',
+    cvText: 'Lead mobile and backend delivery for Italy’s youth card, including changes to the activation process for a programme with 170+ partners.',
     text: 'Italy’s national youth card connects young people with offers from over 170 partners. I lead engineering delivery across the app and backend, including planning changes to how people activate their card.',
     repo: 'pagopa/io-cgn',
     tags: ['TypeScript', 'Azure Functions'],
   },
   {
     name: 'European Disability Card',
+    cvText: 'Coordinate the application flow from the web form to INPS integration. Align Design, Engineering and QA on release scope and acceptance criteria.',
     text: 'I coordinate work on the Italian card application process, from the web form to the integration with INPS. I bring Design, Engineering and QA together to agree on what applicants should see and what to test before release.',
     repo: 'pagopa/io-growth',
     tags: ['TypeScript', 'Web', 'Backend'],
   },
   {
     name: 'Carta della Cultura',
+    cvText: 'Plan for peak demand on the voucher service with engineers and external partners. Identify risks to availability and define mitigation measures.',
     text: 'People use Italy’s culture card to create vouchers on IO. I work with engineers and external partners to anticipate traffic peaks and plan how to keep the service available when demand surges.',
     repo: 'pagopa/io-cdc',
     tags: ['TypeScript', 'React', 'Azure Functions'],
@@ -69,6 +73,7 @@ export const work = [
 export const experience = [
   {
     company: 'PagoPA S.p.A.',
+    cvText: 'Coordinate releases across mobile, web and backend teams. Set priorities with Product, balancing new features with reliability improvements.',
     roles: [
       { title: 'Engineering Manager', period: 'Sep 2026 – present' },
       { title: 'Senior Mobile Software Engineer II', period: 'Sep 2024 – Sep 2026' },
@@ -78,31 +83,37 @@ export const experience = [
   },
   {
     company: 'Kodeco',
+    cvText: 'Reviewed Android tutorials and books for technical accuracy over six years.',
     roles: [{ title: 'Android Team Technical Editor', period: 'Aug 2019 – Dec 2025' }],
     text: 'Technical review of Android tutorials and books for a global developer audience.',
   },
   {
     company: 'MMB Software',
+    cvText: 'Built a Kotlin and Swift app with shared business logic in Kotlin Multiplatform. Maintained Java and Objective-C apps. Projects included MyYAP and App&Drive.',
     roles: [{ title: 'Senior App Developer, YAP Division', period: 'Mar 2017 – Oct 2022' }],
     text: 'Maintained existing apps in Java and Objective-C, then built a new one from scratch in Kotlin and Swift, with shared business logic in Kotlin Multiplatform. Projects include MyYAP and App&Drive.',
   },
   {
     company: 'Specialvideo',
+    cvText: 'Developed OpenCV software for industrial picking and quality control.',
     roles: [{ title: 'Senior Software Engineer and Consultant, contract', period: 'Aug 2014 – Dec 2015' }],
     text: 'Back to image processing: industrial vision software for picking and quality control, with OpenCV.',
   },
   {
     company: 'Poltronesofà',
+    cvText: 'Built an Android app for in-store sofa configuration and ordering, along with its .NET web services and Oracle PL/SQL backend.',
     roles: [{ title: 'Senior Software Analyst and Developer', period: 'Feb 2011 – Mar 2017' }],
     text: 'Worked across the whole stack: I started the Android app stores use to configure and order sofas, and built its .NET web services and Oracle PL/SQL backend.',
   },
   {
     company: 'SID Romagna',
+    cvText: 'Integrated .NET point-of-sale software for large retail chains.',
     roles: [{ title: 'Post-Sale Technical Support', period: 'Nov 2007 – Feb 2011' }],
     text: 'Point-of-sale software integration for large retail chains, as a Wincor Nixdorf qualified partner, in .NET.',
   },
   {
     company: 'Datasensor',
+    cvText: 'Developed C/C++ image-processing firmware for smart vision sensors on Blackfin DSPs.',
     roles: [{ title: 'R&D Engineer', period: 'Nov 2005 – Nov 2007' }],
     text: 'Firmware for smart vision sensors: C/C++ image processing on Blackfin DSPs, with proprietary algorithms and OpenCV.',
   },
