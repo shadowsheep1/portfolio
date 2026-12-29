@@ -98,6 +98,32 @@ const navItems = [
         root.dataset.theme = nextTheme;
         localStorage.setItem('theme', nextTheme);
       });
+
+      // Opening the site with #nocount excludes this browser from the counts, #count includes it again.
+      if (location.hash === '#nocount') localStorage.setItem('nocount', '1');
+      if (location.hash === '#count') localStorage.removeItem('nocount');
+
+      const visitSource = () => {
+        if (!document.referrer) return 'direct';
+        const host = new URL(document.referrer).hostname;
+        if (/linkedin|(^|\.)lnkd\.in$/.test(host)) return 'linkedin';
+        if (/(^|\.)google\./.test(host)) return 'google';
+        if (/(^|\.)github\.com$/.test(host)) return 'github';
+        return 'other';
+      };
+      const countVisit = (event: 'view' | 'cv') => {
+        if (!import.meta.env.PROD || navigator.webdriver || localStorage.getItem('nocount')) return;
+        fetch('https://www.versionestabile.it/portfolio/visits.php', {
+          method: 'POST',
+          mode: 'no-cors',
+          credentials: 'omit',
+          keepalive: true,
+          body: new URLSearchParams({ event, source: visitSource() }),
+        }).catch(() => {});
+      };
+
+      countVisit('view');
+      document.querySelector('a[download]')?.addEventListener('click', () => countVisit('cv'));
     </script>
   </body>
 </html>

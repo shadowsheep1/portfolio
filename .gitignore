@@ -3,3 +3,6 @@ dist/
 .astro/
 .DS_Store
 .env*
+
+counter/config.php
+counter/data.php
