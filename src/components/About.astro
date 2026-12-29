@@ -5,7 +5,7 @@ import { about, focusAreas } from '../data/profile';
 <section class="section container" id="about">
   <p class="eyebrow">About</p>
   <h2 class="section-title">From writing code to leading the teams that write it.</h2>
-  <div class="about-text">
+  <div class="grid grid-3 about-text">
     {about.map((paragraph) => <p>{paragraph}</p>)}
   </div>
   <div class="grid grid-3">
@@ -23,12 +23,13 @@ import { about, focusAreas } from '../data/profile';
 
 <style>
   .about-text {
-    display: grid;
-    gap: 1rem;
-    max-width: 46rem;
     margin-bottom: 2rem;
     font-size: 1.05rem;
     color: var(--text-muted);
+  }
+
+  @media (min-width: 720px) {
+    .about-text p:not(:last-child) { padding-right: 1rem; }
   }
 
   .index {
