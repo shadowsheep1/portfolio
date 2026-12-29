@@ -116,13 +116,13 @@ export const experience = [
   {
     company: 'Poltronesofà',
     cvText: 'Built an Android app for in-store sofa configuration and ordering, along with its .NET web services and Oracle PL/SQL backend.',
-    roles: [{ title: 'Senior Software Analyst and Developer', period: 'Feb 2011 – Mar 2017' }],
+    roles: [{ title: 'Senior Software Analyst and Developer', period: 'Mar 2011 – Mar 2017' }],
     text: 'Worked across the whole stack: I started the Android app stores use to configure and order sofas, and built its .NET web services and Oracle PL/SQL backend.',
   },
   {
     company: 'SID Romagna',
     cvText: 'Integrated .NET point-of-sale software for large retail chains.',
-    roles: [{ title: 'Post-Sale Technical Support', period: 'Nov 2007 – Feb 2011' }],
+    roles: [{ title: 'Post-Sale Technical Support', period: 'Nov 2007 – Mar 2011' }],
     text: 'Point-of-sale software integration for large retail chains, as a Wincor Nixdorf qualified partner, in .NET.',
   },
   {
