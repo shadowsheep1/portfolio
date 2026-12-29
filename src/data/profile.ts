@@ -6,7 +6,21 @@ export const profile = {
   role: 'Engineering Manager at PagoPA',
   location: 'Italy · Remote',
   languages: 'Italian, English, French (elementary), Mandarin Chinese (elementary)',
-  technicalSkills: 'TypeScript, React Native, Kotlin Multiplatform, Swift, Java, React, Azure Functions, .NET, Oracle PL/SQL, C/C++',
+  coreCompetencies: [
+    'People development',
+    'Technical design reviews',
+    'Release planning',
+    'Cross-functional coordination',
+    'Product prioritisation',
+    'Capacity planning',
+    'Service monitoring',
+  ],
+  technicalSkills: [
+    { area: 'Mobile', skills: 'Android, iOS, Kotlin, Kotlin Multiplatform, Swift, Java, Objective-C, React Native' },
+    { area: 'Web & backend', skills: 'TypeScript, React, Azure Functions, .NET, Oracle PL/SQL' },
+    { area: 'Cloud & automation', skills: 'AWS (Certified Cloud Practitioner), GitHub Actions' },
+    { area: 'Embedded & computer vision', skills: 'C/C++, OpenCV' },
+  ],
   portrait: `${import.meta.env.BASE_URL.replace(/\/$/, '')}/fabio-bombardi.jpg`,
   stackOverflowId: '4677951',
   lede:

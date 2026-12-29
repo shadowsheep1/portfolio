@@ -74,4 +74,9 @@ const periods = [
   .period { font-family: var(--font-mono); font-size: 0.82rem; color: var(--text-muted); }
 
   .entry p { color: var(--text-muted); max-width: 46rem; }
+
+  @media (min-width: 1000px) {
+    .entry { display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 3rem; }
+    .entry p { grid-area: 1 / 2 / span 2; }
+  }
 </style>

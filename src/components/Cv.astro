@@ -1,10 +1,11 @@
 ---
-import { education, experience, focusAreas, learning, profile, work } from '../data/profile';
+import { education, experience, learning, profile, work } from '../data/profile';
 import live from '../data/live.json';
 
 interface Props { portfolio: string }
 const { portfolio } = Astro.props;
 const number = new Intl.NumberFormat('en-GB');
+const compactNumber = new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 });
 const ioDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(live.io.date));
 const stackOverflow = profile.links.find((link) => link.label === 'Stack Overflow');
 ---
@@ -46,7 +47,7 @@ const stackOverflow = profile.links.find((link) => link.label === 'Stack Overflo
     <h2>Professional summary</h2>
     <p>Engineering Manager with 20+ years in software development, from embedded computer vision to mobile and cloud services. Leads engineering for three national programmes on IO, Italy’s public services app.</p>
     <h2>Core competencies</h2>
-    <p>{focusAreas.map((area) => area.title).join(' · ')}</p>
+    <p>{profile.coreCompetencies.join(' · ')}</p>
     <h2>Professional experience</h2>
     {experience.map((entry, index) => (
       <>
@@ -65,7 +66,7 @@ const stackOverflow = profile.links.find((link) => link.label === 'Stack Overflo
         </article>
         {entry.company === 'PagoPA S.p.A.' && (
           <>
-            <p><a href="https://ioapp.it/numeri">IO platform</a>: {number.format(live.io.users)} active users in the 12 months to {ioDate}.</p>
+            <p><a href="https://ioapp.it/numeri">IO platform</a>: {compactNumber.format(live.io.users)} active users in the 12 months to {ioDate}.</p>
             <ul>
               {work.map((item) => (
                 <li><a href={`https://github.com/${item.repo}`}>{item.name}</a>: {item.cvText}</li>
@@ -94,7 +95,7 @@ const stackOverflow = profile.links.find((link) => link.label === 'Stack Overflo
     <p><a href={stackOverflow?.href}>Stack Overflow</a>: {number.format(live.stackOverflow.reputation)} reputation points. Answers on Flutter, Android and Kotlin Multiplatform.</p>
     <p><a href={`${portfolio}#community`}>Kotlin Multiplatform</a>: Reported and helped diagnose Kotlin/Native memory leaks and CocoaPods integration issues.</p>
     <h2>Technical skills &amp; languages</h2>
-    <p>{profile.technicalSkills}</p>
+    {profile.technicalSkills.map(({ area, skills }) => <p><strong>{area}:</strong> {skills}</p>)}
     <p><strong>Languages:</strong> {profile.languages}</p>
   </body>
 </html>
