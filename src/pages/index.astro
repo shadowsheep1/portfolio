@@ -7,6 +7,7 @@ import Experience from '../components/Experience.astro';
 import Learning from '../components/Learning.astro';
 import Community from '../components/Community.astro';
 import Projects from '../components/Projects.astro';
+import SocialIcon from '../components/SocialIcon.astro';
 import { profile } from '../data/profile';
 import live from '../data/live.json';
 
@@ -27,7 +28,7 @@ const updatedOn = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).form
   <footer class="container footer">
     <p>© {new Date().getFullYear()} {profile.name}</p>
     <ul>
-      {profile.links.map((link) => <li><a href={link.href} target="_blank" rel="me noopener">{link.label}</a></li>)}
+      {profile.links.map((link) => <li><a href={link.href} target="_blank" rel="me noopener"><SocialIcon name={link.label} />{link.label}</a></li>)}
     </ul>
     <p class="updated">Stats updated {updatedOn}</p>
     <p class="privacy">Visits and CV downloads are counted as anonymous daily totals, without cookies.</p>
@@ -46,7 +47,8 @@ const updatedOn = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).form
     font-size: 0.88rem;
     color: var(--text-muted);
   }
-  .footer ul { display: flex; gap: 1.25rem; padding: 0; list-style: none; }
+  .footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; padding: 0; list-style: none; }
+  .footer li a { display: inline-flex; align-items: center; gap: 0.45rem; }
   .privacy { flex-basis: 100%; font-size: 0.78rem; }
   .updated { font-family: var(--font-mono); font-size: 0.78rem; }
 </style>
