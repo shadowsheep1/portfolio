@@ -12,7 +12,6 @@ export const profile = {
     'Release planning',
     'Cross-functional coordination',
     'Product prioritisation',
-    'Capacity planning',
     'Service monitoring',
   ],
   technicalSkills: [
@@ -45,7 +44,7 @@ export const focusAreas = [
   },
   {
     title: 'Architecture & Reliability',
-    text: 'I work with engineers to review designs, decide what to monitor and prepare for traffic spikes across our services.',
+    text: 'I work with engineers to review designs, decide what to monitor and keep our services reliable.',
   },
   {
     title: 'Product & Delivery',
@@ -77,8 +76,8 @@ export const work = [
   },
   {
     name: 'Carta della Cultura',
-    cvText: 'Plan for peak demand on the voucher service with engineers and external partners. Identify risks to availability and define mitigation measures.',
-    text: 'People use Italy’s culture card to create vouchers on IO. I work with engineers and external partners to anticipate traffic peaks and plan how to keep the service available when demand surges.',
+    cvText: 'Work with engineers and external partners on the voucher service. Identify risks to availability and define mitigation measures.',
+    text: 'People use Italy’s culture card to create vouchers on IO. I work with engineers and external partners to spot risks to the service early and agree how to handle them.',
     repo: 'pagopa/io-cdc',
     tags: ['TypeScript', 'React', 'Azure Functions'],
   },
@@ -97,9 +96,9 @@ export const experience = [
   },
   {
     company: 'Kodeco',
-    cvText: 'Reviewed Android tutorials and books for technical accuracy over six years.',
+    cvText: 'Reviewed Android tutorials and articles for technical accuracy over six years.',
     roles: [{ title: 'Android Team Technical Editor', period: 'Aug 2019 – Dec 2025' }],
-    text: 'Technical review of Android tutorials and books for a global developer audience.',
+    text: 'Technical review of Android tutorials and articles for a global developer audience.',
   },
   {
     company: 'MMB Software',
